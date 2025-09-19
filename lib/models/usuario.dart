@@ -3,9 +3,6 @@ class Usuario {
   int edad;
   List<String> profesiones;
 
-  Usuario({
-    required this.nombre,
-    required this.edad,
-    required this.profesiones,
-  });
+  Usuario({required this.nombre, required this.edad, required this.profesiones})
+    : assert(nombre.isNotEmpty, 'El nombre no puede estar vacio');
 }
