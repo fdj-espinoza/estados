@@ -1,17 +1,28 @@
+import 'package:estados/bloc/user/user_bloc.dart';
+import 'package:estados/models/user.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Pagina2Page extends StatelessWidget {
   const Pagina2Page({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final userBloc = BlocProvider.of<UserBloc>(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Pagina 2')),
       body: Center(
         child: Column(
           children: [
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                final newUser = User(
+                  nombre: 'Fernando',
+                  edad: 36,
+                  profesiones: ['FullStack Developer'],
+                );
+                userBloc.add(ActivateUser(newUser));
+              },
               color: Colors.blue,
               child: const Text(
                 'Establecer Usuario',
@@ -19,7 +30,9 @@ class Pagina2Page extends StatelessWidget {
               ),
             ),
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                userBloc.add(ChangeUserAge(25));
+              },
               color: Colors.blue,
               child: const Text(
                 'Cambiar Edad',
@@ -27,7 +40,9 @@ class Pagina2Page extends StatelessWidget {
               ),
             ),
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                userBloc.add(AddProfession('Nueva Profesion'));
+              },
               color: Colors.blue,
               child: const Text(
                 'Añadir Profesion',
